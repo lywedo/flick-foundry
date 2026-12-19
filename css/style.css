@@ -1,0 +1,191 @@
+/* Flick Foundry — all styling local, system fonts only (offline booth safe). */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #14102e;
+  color: #f5eedd;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#stage { position: fixed; inset: 0; }
+#field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#field.playing { cursor: none; }
+
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 18px 28px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.55);
+}
+#hud-score-label, #hud-combo-label {
+  font-size: 13px; letter-spacing: .35em; color: #ffd9a0; font-weight: 700;
+}
+#hud-score { font-size: 56px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#hud-combo-wrap { text-align: right; min-width: 150px; }
+#hud-combo { font-size: 44px; font-weight: 800; line-height: 1.05; color: #ffb347; font-variant-numeric: tabular-nums; }
+#hud-combo.hot { color: #ff7847; }
+#hud-streak { font-size: 15px; color: #e8dcc0; font-variant-numeric: tabular-nums; }
+#hud-timer-wrap { text-align: center; width: min(420px, 40vw); }
+#hud-time { font-size: 56px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#hud-time.urgent { color: #ff5d47; animation: pulse .5s ease-in-out infinite alternate; }
+#hud-timebar {
+  height: 10px; border-radius: 5px; margin-top: 6px;
+  background: rgba(255,255,255,.18); overflow: hidden;
+}
+#hud-timebar-fill {
+  height: 100%; width: 100%; border-radius: 5px;
+  background: linear-gradient(90deg, #ffb347, #ff7847);
+  transform-origin: left center;
+}
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.09); } }
+
+/* ---------- Corner controls ---------- */
+#corner-controls {
+  position: absolute; right: 16px; bottom: 16px; z-index: 30;
+  display: flex; gap: 10px;
+}
+#corner-controls button {
+  width: 46px; height: 46px; border-radius: 12px; font-size: 20px;
+  border: 1px solid rgba(255,217,160,.4);
+  background: rgba(20,16,46,.72); color: #f5eedd; cursor: pointer;
+}
+#corner-controls button:hover { background: rgba(52,38,92,.85); }
+
+/* ---------- Screens / panels ---------- */
+.screen {
+  position: absolute; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.panel {
+  text-align: center;
+  background: rgba(18, 13, 42, .78);
+  border: 1px solid rgba(255, 179, 71, .35);
+  border-radius: 22px;
+  padding: 34px 44px 28px;
+  max-width: 680px; width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  box-shadow: 0 24px 70px rgba(0,0,0,.5);
+  backdrop-filter: blur(4px);
+}
+.title {
+  font-size: clamp(44px, 8vw, 84px); font-weight: 900; letter-spacing: .04em;
+  line-height: .98; color: #fff3dd;
+  text-shadow: 0 4px 0 rgba(146,64,14,.85), 0 10px 34px rgba(255,120,40,.35);
+}
+.title-accent { display: block; color: #ffb347; }
+.tagline { font-size: clamp(17px, 2.4vw, 22px); margin-top: 14px; color: #ffe9c4; font-weight: 600; }
+.howto { font-size: 16.5px; line-height: 1.55; margin: 16px auto 4px; max-width: 520px; color: #e8dcc0; }
+.orb-word { color: #ffb347; }
+.shard-word { color: #b9c4e8; }
+.hint { margin-top: 14px; font-size: 13.5px; color: rgba(232,220,192,.75); letter-spacing: .02em; }
+.panel-title { font-size: 38px; font-weight: 900; color: #fff3dd; }
+.final-rank { color: #ffb347; }
+
+.btn-primary, .btn-ghost {
+  font: inherit; cursor: pointer; border-radius: 14px;
+  transition: transform .08s ease, background .15s ease;
+}
+.btn-primary {
+  margin-top: 22px; padding: 16px 46px;
+  font-size: 24px; font-weight: 900; letter-spacing: .06em;
+  color: #2a1503; border: none;
+  background: linear-gradient(180deg, #ffc46b, #ff8a3d);
+  box-shadow: 0 8px 26px rgba(255,138,61,.45), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
+.btn-primary:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.btn-ghost {
+  margin: 22px 0 0 12px; padding: 15px 30px;
+  font-size: 18px; font-weight: 700; color: #ffe9c4;
+  background: transparent; border: 1px solid rgba(255,217,160,.5);
+}
+.btn-ghost:hover { background: rgba(255,179,71,.14); }
+
+/* ---------- Mini leaderboard (attract + score) ---------- */
+.mini-board { margin: 24px auto 2px; max-width: 460px; text-align: left; }
+.mini-board h3 {
+  text-align: center; font-size: 13px; letter-spacing: .35em;
+  color: #ffd9a0; margin-bottom: 10px;
+}
+.mini-board table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.mini-board td { padding: 5px 10px; font-size: 17px; }
+.mini-board td.rank { width: 44px; color: #ffb347; font-weight: 800; }
+.mini-board td.pts { text-align: right; font-weight: 800; }
+.mini-board tr:nth-child(odd) td { background: rgba(255,255,255,.05); }
+.mini-board tr.me td { background: rgba(255,138,61,.28); color: #fff3dd; }
+.mini-board .board-none { text-align: center; color: rgba(232,220,192,.7); font-size: 15px; }
+
+/* ---------- Score screen ---------- */
+#final-score {
+  font-size: clamp(64px, 11vw, 104px); font-weight: 900; line-height: 1.05;
+  color: #ffb347; font-variant-numeric: tabular-nums;
+  text-shadow: 0 6px 30px rgba(255,120,40,.4);
+}
+#final-stats {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 26px;
+  margin-top: 8px; font-size: 16.5px; color: #e8dcc0;
+}
+#final-stats b { color: #fff3dd; font-variant-numeric: tabular-nums; }
+.score-actions { display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; }
+
+#initials-entry { margin-top: 20px; }
+.initials-label { font-size: 17px; font-weight: 700; color: #ffe9c4; }
+#initials-slots { display: flex; justify-content: center; gap: 12px; margin: 14px 0 16px; }
+#initials-slots .slot {
+  width: 58px; height: 70px; border-radius: 12px;
+  border: 2px solid rgba(255,217,160,.55);
+  background: rgba(255,255,255,.06);
+  font-size: 42px; font-weight: 900; line-height: 66px; color: #fff3dd;
+}
+#initials-slots .slot.active { border-color: #ffb347; box-shadow: 0 0 0 3px rgba(255,179,71,.3); }
+#letter-pad {
+  display: grid; grid-template-columns: repeat(9, 1fr); gap: 7px;
+  max-width: 520px; margin: 0 auto;
+}
+#letter-pad button {
+  font: inherit; font-size: 19px; font-weight: 800; padding: 11px 0;
+  border-radius: 10px; cursor: pointer; color: #f5eedd;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,217,160,.3);
+}
+#letter-pad button:hover { background: rgba(255,179,71,.25); }
+#letter-pad button.pad-wide { grid-column: span 2; }
+
+/* ---------- Second-monitor board (?board=1) ---------- */
+#screen-board { background: radial-gradient(120% 120% at 50% 0%, #2b1c5e 0%, #14102e 62%); }
+.board-wrap { width: min(880px, 94vw); text-align: center; }
+.board-title { font-size: clamp(40px, 7vw, 72px); }
+.board-title .title-accent { display: inline; margin-left: .18em; }
+.board-sub { margin-top: 10px; letter-spacing: .4em; font-size: clamp(12px, 1.8vw, 16px); color: #ffd9a0; font-weight: 700; }
+#board-list { list-style: none; margin-top: 30px; text-align: left; }
+#board-list li {
+  display: flex; align-items: baseline; gap: 22px;
+  padding: 10px 22px; border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#board-list li:nth-child(odd) { background: rgba(255,255,255,.055); }
+#board-list li.fresh { background: rgba(255,138,61,.3); }
+#board-list .b-rank { width: 64px; font-size: clamp(24px, 4vw, 40px); font-weight: 900; color: #ffb347; }
+#board-list li:first-child .b-rank { color: #ffd24d; }
+#board-list .b-name { flex: 1; font-size: clamp(28px, 5vw, 48px); font-weight: 900; letter-spacing: .14em; color: #fff3dd; }
+#board-list .b-meta { font-size: clamp(14px, 2vw, 19px); color: rgba(232,220,192,.85); }
+#board-list .b-score { font-size: clamp(28px, 5vw, 48px); font-weight: 900; color: #ffb347; min-width: 170px; text-align: right; }
+.board-empty { margin-top: 44px; font-size: 24px; color: #e8dcc0; }
+.board-foot { margin-top: 30px; font-size: 16px; color: rgba(232,220,192,.75); }
+
+/* Decoy / damage flash */
+#flash {
+  position: absolute; inset: 0; z-index: 15; pointer-events: none;
+  background: radial-gradient(100% 100% at 50% 50%, transparent 45%, rgba(255,45,30,.55) 100%);
+  opacity: 0;
+}

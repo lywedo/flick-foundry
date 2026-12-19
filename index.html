@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flick Foundry — 90-second flick drill</title>
+<meta name="description" content="Flick Foundry: a 90-second mouse-only flick and aim drill in a sky-forge. Click the ember orbs, dodge the ash shards, chase the local leaderboard. Works fully offline.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="field" aria-label="Flick Foundry play field"></canvas>
+
+  <!-- In-run HUD -->
+  <div id="hud" class="hidden" aria-hidden="true">
+    <div id="hud-score-wrap">
+      <div id="hud-score-label">SCORE</div>
+      <div id="hud-score">0</div>
+    </div>
+    <div id="hud-timer-wrap">
+      <div id="hud-time">90</div>
+      <div id="hud-timebar"><div id="hud-timebar-fill"></div></div>
+    </div>
+    <div id="hud-combo-wrap">
+      <div id="hud-combo-label">COMBO</div>
+      <div id="hud-combo">x1.0</div>
+      <div id="hud-streak">streak 0</div>
+    </div>
+  </div>
+
+  <!-- Corner controls (mouse friendly, booth safe) -->
+  <div id="corner-controls">
+    <button id="btn-mute" type="button" title="Sound on/off" aria-label="Toggle sound">🔊</button>
+    <button id="btn-fullscreen" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+  </div>
+
+  <!-- Attract / start screen -->
+  <section id="screen-attract" class="screen">
+    <div class="panel panel-attract">
+      <h1 class="title">FLICK<span class="title-accent">FOUNDRY</span></h1>
+      <p class="tagline">90 seconds. Mouse only. How fast is your flick?</p>
+      <p class="howto">
+        Click the glowing <strong class="orb-word">ember orbs</strong> to score and build your combo.
+        <strong class="shard-word">Ash shards</strong> (dark, spiky) cost you 150 — don't spray.
+      </p>
+      <button id="btn-start" type="button" class="btn-primary">▶&nbsp; START</button>
+      <p class="hint">One click to play · no tutorial · Space also starts</p>
+      <div id="attract-board" class="mini-board"></div>
+    </div>
+  </section>
+
+  <!-- Pause overlay (visibility loss / Esc) -->
+  <section id="screen-pause" class="screen hidden">
+    <div class="panel">
+      <h2 class="panel-title">Paused</h2>
+      <p class="tagline">The forge waits for you.</p>
+      <button id="btn-resume" type="button" class="btn-primary">▶&nbsp; RESUME</button>
+      <button id="btn-quit" type="button" class="btn-ghost">End run</button>
+    </div>
+  </section>
+
+  <!-- Score / ending screen -->
+  <section id="screen-score" class="screen hidden">
+    <div class="panel panel-score">
+      <h2 class="panel-title">Time! <span id="final-rank" class="final-rank"></span></h2>
+      <div id="final-score">0</div>
+      <div id="final-stats"></div>
+
+      <div id="initials-entry" class="hidden">
+        <p class="initials-label">You made the board — enter your initials</p>
+        <div id="initials-slots" aria-label="Initials">
+          <span class="slot" data-i="0"></span><span class="slot" data-i="1"></span><span class="slot" data-i="2"></span>
+        </div>
+        <div id="letter-pad" aria-label="Letter pad"></div>
+        <button id="btn-save-score" type="button" class="btn-primary" disabled>SAVE SCORE</button>
+      </div>
+
+      <div id="score-board" class="mini-board"></div>
+
+      <div class="score-actions">
+        <button id="btn-again" type="button" class="btn-primary">↻&nbsp; PLAY AGAIN</button>
+        <button id="btn-done" type="button" class="btn-ghost">Done</button>
+      </div>
+      <p class="hint">Space = play again · Esc = back to start</p>
+    </div>
+  </section>
+
+  <!-- Second-monitor leaderboard (?board=1) -->
+  <section id="screen-board" class="screen hidden">
+    <div class="board-wrap">
+      <h1 class="title board-title">FLICK<span class="title-accent">FOUNDRY</span></h1>
+      <p class="board-sub">LOCAL LEADERBOARD · 90-SECOND FLICK DRILL</p>
+      <ol id="board-list"></ol>
+      <p id="board-empty" class="board-empty hidden">No scores yet — be the first name on the board.</p>
+      <p class="board-foot">Click the ember orbs · dodge the ash shards · top score takes the forge</p>
+    </div>
+  </section>
+
+  <div id="flash" aria-hidden="true"></div>
+</main>
+
+<script src="js/logic.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
