@@ -95,13 +95,16 @@ step and is marked pending until done — is in `docs/AI-WORKFLOW.md`.
 - [ ] **JetBrains pass (Lin):** redeem All Products Pack, then AI
       Ultimate; open project in WebStorm/Rider; run a real Junie task;
       fill in the evidence placeholder in `docs/AI-WORKFLOW.md`.
-- [ ] **Working access link:** deploy the static site (any static host)
-      and paste the URL here; verify it plays from a fresh browser.
+- [ ] **Working access link:** deploy-ready: `docs/deploy/flick-foundry-site.zip`
+      (index.html+css+js, 18 KB) for Cloudflare Pages drag-drop, or
+      `wrangler deploy` with the included `wrangler.toml` (assets `./site`).
+      Needs Lin's Cloudflare account session; paste URL here once live.
 - [ ] **Repository link + visibility decision (Lin):** repo is private by
       default; re-check the hackathon's repo-public/licence requirements
       at submission review and decide with Lin before making it public.
-- [ ] **Public YouTube demo ≤ 3 min:** record per
-      `docs/DEMO-VIDEO-SCRIPT.md`, upload public, paste link here.
+- [x] **Demo video recorded:** `docs/flick-foundry-demo.mp4` (~2:15, real
+      automated gameplay capture + voiceover, 75 s run disclosed in script).
+- [ ] Upload demo public to YouTube and paste link here (Lin reviews first).
 - [ ] **Screenshots:** upload from `docs/screenshots/` (start, gameplay,
       score, saved, board).
 - [ ] **Tooling explanation:** finalise from `docs/AI-WORKFLOW.md` once

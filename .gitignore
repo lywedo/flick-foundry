@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 *.log
+site/
+docs/deploy/
+docs/flick-foundry-demo.mp4

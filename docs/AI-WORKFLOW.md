@@ -64,8 +64,11 @@ game in one sprint, with verification rather than vibes.
 - **Node.js**: unit tests and the smoke-test harness (built-in test runner
   and WebSocket; zero npm dependencies in the repo).
 - **Headless Chrome**: end-to-end verification and screenshots.
-- **JetBrains IDE / Junie: PENDING — see next section.** Not yet used.
-  This document will be updated with the real details once it has been.
+- **JetBrains Junie CLI: installed, authentication pending.** Junie CLI
+  26.9.7 was installed 2026-12-20 (`@jetbrains/junie`) and a first task
+  was attempted; it stopped at authentication ("Cannot find
+  authorization"), which needs Lin's JetBrains account after redeeming
+  the hackathon codes. No Junie task has run yet — see next section.
 
 ## ⚠️ To be completed by Lin: genuine JetBrains pass
 
