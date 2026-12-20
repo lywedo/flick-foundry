@@ -64,11 +64,19 @@ game in one sprint, with verification rather than vibes.
 - **Node.js**: unit tests and the smoke-test harness (built-in test runner
   and WebSocket; zero npm dependencies in the repo).
 - **Headless Chrome**: end-to-end verification and screenshots.
-- **JetBrains Junie CLI: installed, authentication pending.** Junie CLI
-  26.9.7 was installed 2026-12-20 (`@jetbrains/junie`) and a first task
-  was attempted; it stopped at authentication ("Cannot find
-  authorization"), which needs Lin's JetBrains account after redeeming
-  the hackathon codes. No Junie task has run yet — see next section.
+- **JetBrains licences redeemed; Junie CLI authenticated, task run
+  blocked on network.** On 2026-12-20 Lin's hackathon codes were redeemed
+  in order (All Products Pack first, then AI Ultimate), both active to
+  2027-02-20. A Junie CLI token was generated at junie.jetbrains.com/cli
+  and stored in Muse's secure credential store (never in this repo).
+  Junie CLI 26.9.7 (`@jetbrains/junie`) was then run against this
+  project with that token via a surrogate-credential helper: it printed
+  "Authenticated successfully", then failed with "Connection failed"
+  while building the task issue, before making any change. The CLI's
+  task backend is not reachable from Muse's sandbox network (only the
+  registered junie.jetbrains.com host is credential-swapped), so no
+  Junie-authored change exists yet. See next section for the exact
+  remaining step.
 
 ## ⚠️ To be completed by Lin: genuine JetBrains pass
 
@@ -77,11 +85,13 @@ Air), and the AI Workflow bonus only counts JetBrains IDEs / Junie / Air.
 Muse's work above does **not** satisfy that, and this repo does not claim
 otherwise. The remaining steps, in order:
 
-1. Redeem the hackathon codes from the Devpost welcome email:
-   **All Products Pack first, then AI Ultimate** (AI Ultimate activation
-   requires an existing JetBrains IDE / All Products licence).
-2. Open this project in **WebStorm** (natural fit for a JS game) or Rider.
-3. Run at least one **real Junie task** on the codebase — good candidates:
+1. ~~Redeem the hackathon codes~~ Done 2026-12-20: All Products Pack
+   then AI Ultimate, both to 2027-02-20; Junie token created and stored.
+2. Open this project in **WebStorm** (natural fit for a JS game) or Rider
+   on Lin's own machine, signed in with the same JetBrains account.
+3. Run at least one **real Junie task** on the codebase there (the
+   sandbox attempt authenticated but could not reach Junie's task
+   backend) — good candidates:
    tune the difficulty ramp in `js/logic.js` (`difficultyAt`), add a
    "golden orb" bonus target, or have Junie review/extend the test suite.
    Keep whatever it produces that is genuinely useful; commit it so the

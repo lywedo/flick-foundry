@@ -70,10 +70,9 @@ step and is marked pending until done — is in `docs/AI-WORKFLOW.md`.
 
 ## What's next
 
-- Lin's JetBrains pass (WebStorm + a real Junie task, e.g. difficulty
-  tuning) and the evidence write-up for the AI Workflow bonus.
-- Public demo link and ≤3-minute YouTube video (script in
-  `docs/DEMO-VIDEO-SCRIPT.md`).
+- Lin's JetBrains pass on his own machine (licences already redeemed to
+  2027-02-20; WebStorm + a real Junie task, e.g. difficulty tuning) and
+  the evidence write-up for the AI Workflow bonus.
 - Possible additions if time allows: golden bonus orbs, daily-seed mode,
   attract-mode auto-demo.
 
@@ -92,19 +91,21 @@ step and is marked pending until done — is in `docs/AI-WORKFLOW.md`.
 
 ## Remaining submission checklist
 
-- [ ] **JetBrains pass (Lin):** redeem All Products Pack, then AI
-      Ultimate; open project in WebStorm/Rider; run a real Junie task;
-      fill in the evidence placeholder in `docs/AI-WORKFLOW.md`.
-- [ ] **Working access link:** deploy-ready: `docs/deploy/flick-foundry-site.zip`
-      (index.html+css+js, 18 KB) for Cloudflare Pages drag-drop, or
-      `wrangler deploy` with the included `wrangler.toml` (assets `./site`).
-      Needs Lin's Cloudflare account session; paste URL here once live.
+- [x] **JetBrains licences:** All Products Pack then AI Ultimate redeemed
+      2026-12-20, both active to 2027-02-20; Junie token created/stored;
+      Junie CLI authenticated from Muse sandbox but task backend
+      unreachable there (see `docs/AI-WORKFLOW.md`).
+- [ ] **JetBrains pass (Lin, own machine):** open project in
+      WebStorm/Rider; run a real Junie task; fill in the evidence
+      placeholder in `docs/AI-WORKFLOW.md`.
+- [x] **Working access link:** https://flick-foundry.pages.dev/
+      (Cloudflare Pages, verified loading and playable 2026-12-20).
 - [ ] **Repository link + visibility decision (Lin):** repo is private by
       default; re-check the hackathon's repo-public/licence requirements
       at submission review and decide with Lin before making it public.
 - [x] **Demo video recorded:** `docs/flick-foundry-demo.mp4` (~2:15, real
       automated gameplay capture + voiceover, 75 s run disclosed in script).
-- [ ] Upload demo public to YouTube and paste link here (Lin reviews first).
+- [x] **Demo video public:** https://youtu.be/jQy9g3RQOl0 (2:15, published 2026-12-20).
 - [ ] **Screenshots:** upload from `docs/screenshots/` (start, gameplay,
       score, saved, board).
 - [ ] **Tooling explanation:** finalise from `docs/AI-WORKFLOW.md` once
