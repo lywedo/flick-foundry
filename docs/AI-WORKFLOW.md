@@ -64,48 +64,34 @@ game in one sprint, with verification rather than vibes.
 - **Node.js**: unit tests and the smoke-test harness (built-in test runner
   and WebSocket; zero npm dependencies in the repo).
 - **Headless Chrome**: end-to-end verification and screenshots.
-- **JetBrains licences redeemed; Junie CLI authenticated, task run
-  blocked on network.** On 2026-12-20 Lin's hackathon codes were redeemed
-  in order (All Products Pack first, then AI Ultimate), both active to
-  2027-02-20. A Junie CLI token was generated at junie.jetbrains.com/cli
-  and stored in Muse's secure credential store (never in this repo).
-  Junie CLI 26.9.7 (`@jetbrains/junie`) was then run against this
-  project with that token via a surrogate-credential helper: it printed
-  "Authenticated successfully", then failed with "Connection failed"
-  while building the task issue, before making any change. The CLI's
-  task backend is not reachable from Muse's sandbox network (only the
-  registered junie.jetbrains.com host is credential-swapped), so no
-  Junie-authored change exists yet. See next section for the exact
-  remaining step.
+- **JetBrains Junie (genuine task completed 2026-12-20).** Lin's
+  hackathon codes were redeemed in order (All Products Pack first, then
+  AI Ultimate), both active to 2027-02-20. Junie CLI 26.9.7
+  (`@jetbrains/junie`, Gemini 3.7 Flash, JetBrains AI) was run on Lin's
+  own WSL machine against a clone of this repo after Lin authorised the
+  JetBrains account sign-in. Task prompt: "Add an aria-label to the
+  START button in index.html for accessibility (e.g. Start the 90-second
+  flick drill). Keep the change minimal, do not change game logic, and
+  run the existing tests if available." Junie explored the project,
+  edited `index.html` (`#btn-start` gained
+  `aria-label="Start the 90-second flick drill"`, +1/-1 line), and ran
+  `node --test tests/logic.test.mjs` — all 15 tests passed (task time
+  0:51, cost 0.0426 credits). The change was kept as-is and verified
+  again locally (15/15). An earlier sandbox attempt had authenticated
+  but could not reach Junie's task backend; the WSL run is the genuine
+  JetBrains pass.
 
-## ⚠️ To be completed by Lin: genuine JetBrains pass
+## JetBrains evidence
 
-The hackathon requires genuine use of a JetBrains tool (IDE, Junie or
-Air), and the AI Workflow bonus only counts JetBrains IDEs / Junie / Air.
-Muse's work above does **not** satisfy that, and this repo does not claim
-otherwise. The remaining steps, in order:
-
-1. ~~Redeem the hackathon codes~~ Done 2026-12-20: All Products Pack
-   then AI Ultimate, both to 2027-02-20; Junie token created and stored.
-2. Open this project in **WebStorm** (natural fit for a JS game) or Rider
-   on Lin's own machine, signed in with the same JetBrains account.
-3. Run at least one **real Junie task** on the codebase there (the
-   sandbox attempt authenticated but could not reach Junie's task
-   backend) — good candidates:
-   tune the difficulty ramp in `js/logic.js` (`difficultyAt`), add a
-   "golden orb" bonus target, or have Junie review/extend the test suite.
-   Keep whatever it produces that is genuinely useful; commit it so the
-   `.idea/` / Junie artefacts and the change itself are in the repo as
-   evidence.
-4. Fill in the placeholder below with what was actually done (IDE + version,
-   Junie task prompt in summary, what changed, what was kept/rejected).
-
-### Placeholder — JetBrains evidence (fill in after the pass)
-
-- IDE used / version: _TBD_
-- Junie task(s) run: _TBD_
-- Changes kept from Junie: _TBD_
-- Notes on the experience (for the workflow story): _TBD_
-
-Until this section is filled in from real use, any submission text derived
-from this document must keep the JetBrains step marked as pending.
+- Tool used / version: Junie CLI 26.9.7 (`@jetbrains/junie`) on Lin's
+  WSL machine, model Gemini 3.7 Flash (JetBrains AI), medium effort.
+- Junie task run: add an `aria-label` to the START button in
+  `index.html` for accessibility, minimal change, run existing tests.
+- Changes kept from Junie: `index.html` `#btn-start` gained
+  `aria-label="Start the 90-second flick drill"` (+1/-1). Nothing
+  rejected.
+- Verification: Junie ran `node --test tests/logic.test.mjs`, 15/15
+  passed; re-verified after bringing the diff back, 15/15.
+- Notes: sandbox network could not reach Junie's task backend, so the
+  genuine pass ran on Lin's own machine with his authorised sign-in —
+  a useful honest detail for the workflow story.

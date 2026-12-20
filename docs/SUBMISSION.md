@@ -1,9 +1,8 @@
 # Devpost submission draft — Flick Foundry
 
 Category: **Event Mini Game**. Also entering the **AI Workflow Story**
-bonus (see the pending JetBrains step in AI-WORKFLOW.md — the bonus only
-counts JetBrains IDEs / Junie / Air, so that pass must happen before
-submission for the bonus claim to be true).
+bonus (genuine Junie CLI task completed 2026-12-20; evidence in
+AI-WORKFLOW.md).
 
 Deadline: 2027-01-13 08:00 NZDT. Entrant: Lin (solo).
 
@@ -44,8 +43,8 @@ board view and `file://` loading) and captures the screenshots.
 The build itself was AI-assisted: Muse (an AI agent) produced the
 concept shortlist, code, tests and docs under Lin's direction in a single
 sprint, with automated verification at each step. The full, honest
-workflow story — including the JetBrains IDE/Junie pass, which is Lin's
-step and is marked pending until done — is in `docs/AI-WORKFLOW.md`.
+workflow story — including the genuine Junie CLI pass on Lin's machine — is in
+`docs/AI-WORKFLOW.md`.
 
 ## Challenges
 
@@ -70,9 +69,8 @@ step and is marked pending until done — is in `docs/AI-WORKFLOW.md`.
 
 ## What's next
 
-- Lin's JetBrains pass on his own machine (licences already redeemed to
-  2027-02-20; WebStorm + a real Junie task, e.g. difficulty tuning) and
-  the evidence write-up for the AI Workflow bonus.
+- Optional further Junie tasks (e.g. difficulty tuning) before
+  submission; the required genuine Junie pass is done (2026-12-20).
 - Possible additions if time allows: golden bonus orbs, daily-seed mode,
   attract-mode auto-demo.
 
@@ -108,7 +106,7 @@ step and is marked pending until done — is in `docs/AI-WORKFLOW.md`.
 - [x] **Demo video public:** https://youtu.be/jQy9g3RQOl0 (2:15, published 2026-12-20).
 - [ ] **Screenshots:** upload from `docs/screenshots/` (start, gameplay,
       score, saved, board).
-- [ ] **Tooling explanation:** finalise from `docs/AI-WORKFLOW.md` once
-      the JetBrains step is real.
+- [x] **Tooling explanation:** finalised in `docs/AI-WORKFLOW.md`
+      (Junie evidence recorded).
 - [ ] Final read-through and submit (Lin reviews first; deadline
       2027-01-13 08:00 NZDT).
