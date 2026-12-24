@@ -6,6 +6,21 @@ and AI Workflow Story bonus. It distinguishes what has actually happened
 from what is still to be done. Nothing in here is aspirational dressed up
 as fact.
 
+## Summary for judges
+
+- **What was built:** a 90-second, mouse-only flick drill for event
+  booths. It runs offline, keeps a local top-10 leaderboard and shows it
+  live on a second screen.
+- **Who built what:** Lin set the brief and holds the human decisions.
+  Muse, an AI agent, wrote the code, tests and draft docs. Junie, the
+  JetBrains AI coding agent, completed one accessibility task on the
+  finished codebase.
+- **JetBrains tool used:** Junie CLI 26.9.7. The prompt, the diff, the
+  test result, the time and the cost are recorded under "JetBrains
+  evidence" below.
+- **How it was verified:** 15 unit tests on the rules, plus a headless
+  Chrome smoke test of 13 checks that plays real runs.
+
 ## Who did what
 
 **Lin (human, entrant)** — registered for the hackathon, set the brief
@@ -20,6 +35,25 @@ draft documentation. Muse is disclosed here and in the README rather
 than hidden; the workflow story *is* that an agent built a booth-ready
 game in one sprint, with verification rather than vibes.
 
+**A separate AI assistant** — drafted the final submission text and the
+last round of edits to these docs on 2026-12-22, working from the record
+in this file. It wrote no game code and ran no JetBrains tooling.
+
+## JetBrains evidence
+
+- Tool used / version: Junie CLI 26.9.7 (`@jetbrains/junie`) on Lin's
+  WSL machine, model Gemini 3.7 Flash (JetBrains AI), medium effort.
+- Junie task run: add an `aria-label` to the START button in
+  `index.html` for accessibility, minimal change, run existing tests.
+- Changes kept from Junie: `index.html` `#btn-start` gained
+  `aria-label="Start the 90-second flick drill"` (+1/-1). Nothing
+  rejected.
+- Verification: Junie ran `node --test tests/logic.test.mjs`, 15/15
+  passed; re-verified after bringing the diff back, 15/15.
+- Notes: sandbox network could not reach Junie's task backend, so the
+  genuine pass ran on Lin's own machine with his authorised sign-in —
+  a useful honest detail for the workflow story.
+
 ## What actually happened (2026-12-20 sprint)
 
 1. **Rules first.** Before building, the official submission specifics
@@ -30,8 +64,9 @@ game in one sprint, with verification rather than vibes.
    plus an offline local leaderboard, ideally on a second monitor).
 2. **Concept shortlist.** Three booth-shaped concepts were drafted
    (Flick Foundry, a skyline flight game, a pick/ban reaction game) with
-   fit and build-risk notes. Lin let the default stand: Flick Foundry, the
-   flick-shot drill the judges named.
+   fit and build-risk notes. Lin kept the default pick: Flick Foundry, the
+   flick-shot drill that matches the brief's competitive-skill stretch
+   goal.
 3. **Architecture for verifiability.** The game was split so the rules
    could be tested without a browser: `js/logic.js` is pure logic
    (scoring, combo multiplier, reaction bonus, decoy penalty, difficulty
@@ -80,18 +115,3 @@ game in one sprint, with verification rather than vibes.
   again locally (15/15). An earlier sandbox attempt had authenticated
   but could not reach Junie's task backend; the WSL run is the genuine
   JetBrains pass.
-
-## JetBrains evidence
-
-- Tool used / version: Junie CLI 26.9.7 (`@jetbrains/junie`) on Lin's
-  WSL machine, model Gemini 3.7 Flash (JetBrains AI), medium effort.
-- Junie task run: add an `aria-label` to the START button in
-  `index.html` for accessibility, minimal change, run existing tests.
-- Changes kept from Junie: `index.html` `#btn-start` gained
-  `aria-label="Start the 90-second flick drill"` (+1/-1). Nothing
-  rejected.
-- Verification: Junie ran `node --test tests/logic.test.mjs`, 15/15
-  passed; re-verified after bringing the diff back, 15/15.
-- Notes: sandbox network could not reach Junie's task backend, so the
-  genuine pass ran on Lin's own machine with his authorised sign-in —
-  a useful honest detail for the workflow story.

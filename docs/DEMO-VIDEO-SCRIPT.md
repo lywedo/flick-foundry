@@ -1,5 +1,11 @@
 # Demo video script — Flick Foundry (≤ 3 minutes, public YouTube)
 
+> Status, 2026-12-22: this is the shot plan written before recording.
+> The published video is https://youtu.be/jQy9g3RQOl0. The Junie task
+> that this plan treats as still to come was completed on 2026-12-20,
+> after the plan was written, and is recorded in
+> [AI-WORKFLOW.md](AI-WORKFLOW.md).
+
 Target length ~2:30. Record at 1920×1080, game fullscreen, sound on.
 Two windows ready before recording: main game, and `?board=1` for the
 leaderboard shot (second monitor or a window you can cut to). Clear the
