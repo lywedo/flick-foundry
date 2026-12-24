@@ -6,7 +6,13 @@ spray-clicking, and every consecutive hit builds your combo multiplier.
 Built for an event booth — one click to start, no tutorial, clean reset
 between players, and a local leaderboard that works with no Wi-Fi.
 
-![Gameplay](docs/screenshots/02-gameplay.png)
+**Play:** https://flick-foundry.pages.dev/ · **Second-screen board:** https://flick-foundry.pages.dev/?board=1 · **Demo video:** https://youtu.be/jQy9g3RQOl0
+
+Entry for the Cloud9 x JetBrains: Sky's The Limit Hackathon 2026,
+Category 3 (Event Mini Game). How the JetBrains tooling was used is
+recorded in [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
+
+![Gameplay: ember orb, ash shard, score, timer and combo](docs/screenshots/02-gameplay.png)
 
 ## Run it (offline, no build step)
 
@@ -31,9 +37,10 @@ python3 -m http.server 8000
   150 points and reset your combo. Clicking empty sky also resets it.
 - Difficulty ramps across the run: faster spawns, shorter target lifetimes,
   up to 5 targets at once, more shards, slightly smaller orbs.
-- At time-up you get your score, hits, accuracy, best combo and average
-  reaction time. If you made the local top 10, enter 3-letter initials on
-  the on-screen letter pad (keyboard works too) and save.
+- At time-up you get your score, hits, accuracy, best combo, average
+  reaction time, shards hit and orbs that escaped. If you made the local
+  top 10, enter 3-letter initials on the on-screen letter pad (keyboard
+  works too) and save.
 
 Controls are mouse-only by design. Extras: Space = start / play again,
 Esc = pause / back to start, corner buttons toggle sound and fullscreen.
@@ -52,12 +59,14 @@ The run pauses automatically if the window loses focus or is hidden.
   as scores are saved on the main screen (storage events + polling
   fallback). No network involved — scores live in `localStorage`.
 - **Run length:** `index.html?seconds=60` (or 120) tunes the drill;
-  values clamp to 10–180, default 90. `?seed=N` makes spawns deterministic
-  for demos/testing.
+  values clamp to 10–180, default 90. `?seed=N` fixes the random seed
+  used for spawns, for demos/testing.
 - **Resetting the board** between event days: clear the site's local
   storage, or run `localStorage.removeItem('flick-foundry.leaderboard.v1')`
   in the browser console. (If storage is unavailable, e.g. private mode,
   the game falls back to in-memory scores for the session.)
+
+![Second-screen leaderboard at ?board=1](docs/screenshots/05-board.png)
 
 ## Project structure
 
@@ -69,7 +78,8 @@ js/logic.js           pure game logic: scoring, combo, difficulty ramp,
 js/game.js            canvas rendering, input, synthesized audio, state machine
 tests/logic.test.mjs  Node built-in test runner, zero dependencies
 tools/smoke.mjs       headless-Chrome end-to-end smoke test + screenshots
-docs/                 workflow story, submission draft, demo script, screenshots
+docs/                 workflow story, submission text, demo script, screenshots
+LICENSE               MIT
 ```
 
 ## Tests
@@ -89,15 +99,23 @@ standard install location). It also regenerates `docs/screenshots/`.
 Flick Foundry was built with AI assistance: the concept shortlist, code,
 tests and docs were produced by Muse (an AI agent) working to Lin's
 direction, with automated verification (logic tests + headless browser
-playthroughs). The full story is in [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
+playthroughs). The final submission text and the last round of doc edits
+were drafted with a separate AI assistant. Final review and submission
+are Lin's. The full story is in [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
 
-**JetBrains tooling step — pending, not yet done:** this project is an
-entry for the Cloud9 x JetBrains hackathon, whose rules require genuine
-use of a JetBrains IDE / Junie / Air. That step is Lin's to do (redeem the
-hackathon's All Products Pack code first, then the AI Ultimate code, open
-this project in WebStorm or Rider, and run a real Junie task on it). It is
-deliberately **not** claimed as done anywhere in this repo until it has
-actually happened; see the placeholder section in docs/AI-WORKFLOW.md.
+**JetBrains tooling: one Junie task, completed 2026-12-20.** Junie CLI
+26.9.7 (`@jetbrains/junie`, Gemini 3.7 Flash, JetBrains AI) was run on
+Lin's own WSL machine against a clone of this repo. Task: add an
+`aria-label` to the START button for accessibility, keep the change
+minimal and run the existing tests. Junie edited `index.html`
+(`#btn-start` gained `aria-label="Start the 90-second flick drill"`,
++1/-1 line) and ran `node --test tests/logic.test.mjs`: all 15 tests
+passed (task time 0:51, cost 0.0426 credits). The prompt, diff summary
+and verification are in [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
 
 All names, art and audio are original and generated in code. No third-party
 IP, logos or assets are used.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
